@@ -62,7 +62,7 @@ app = FastAPI(title="CLIP Image Search", lifespan=lifespan)
 
 def build_results(indices, scores):
     """
-    function: turn the search output into a list that can be sent as JSON
+    function: convert the search output into a list that can be sent as JSON
 
     output: [{"rank": 1, "file_name": "000000397133.jpg", "score": 0.312,
               "caption": "A man is in a kitchen making pizzas.",
@@ -94,7 +94,7 @@ def search_text(
     q: str = Query(description="what to search for, e.g. 'a dog on the beach'"),
     k: int = Query(default=10, ge=1, le=max_k, description="number of images to return"),
 ):
-    query = q.strip()
+    query = q.strip() # remove blank space
     if query == "":
         raise HTTPException(status_code=400, detail="Query text is empty.")
 
