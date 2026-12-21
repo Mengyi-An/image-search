@@ -28,6 +28,7 @@ src/
   model.py         load CLIP, encode images and texts
   embed.py         encode all photos and captions once
   search.py        search from the command line
+  api.py           REST API with FastAPI
   evaluate.py      Recall@K, plain vs centered
   plot.py          result plots
   export_demo.py   export files for the browser demo
@@ -46,3 +47,18 @@ python -m src.plot          # figures
 python -m src.search "a dog on the beach"
 python -m src.export_demo   # -> ../image-classifier/docs/search/
 ```
+
+## API
+
+```bash
+uvicorn src.api:app         # needs the files from src.data and src.embed
+```
+
+| Endpoint                     | What it does                          |
+| ---------------------------- | ------------------------------------- |
+| `GET /health`                | check that the server is ready        |
+| `GET /search/text?q=...&k=5` | text -> the k most similar photos     |
+| `POST /search/image`         | uploaded photo -> similar photos      |
+| `GET /images/{file_name}`    | the photo itself                      |
+
+Open http://127.0.0.1:8000/docs to try every endpoint in the browser.

@@ -3,3 +3,6 @@ transformers==5.22.1
 numpy==2.4.6
 pillow==13.0.0
 matplotlib==3.11.2
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
