@@ -6,9 +6,6 @@ A web API for the image search, built with FastAPI.
     POST /search/image            -> uploaded image -> similar images
     GET  /images/{file_name}      -> the image file itself
 
-The CLIP model and the 5000 gallery vectors are loaded once when the server starts,
-not on every request.
-
 Usage:
     uvicorn src.api:app --reload
     then open http://127.0.0.1:8000/docs to try every endpoint in the browser
