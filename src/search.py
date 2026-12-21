@@ -70,10 +70,11 @@ def search_by_text(text, model, processor, gallery, text_mean, k=top_k):
     return top_matches(query_vector, gallery, k)
 
 
-def search_by_image(image_path, model, processor, gallery, image_mean, k=top_k):
-    # function: search with image
-    
-    image = Image.open(image_path).convert("RGB")
+def search_by_image(image, model, processor, gallery, image_mean, k=top_k):
+    """
+    function: search with image
+    image: a PIL image in RGB (from a file on disk, or uploaded to the API)
+    """
     image_vectors = encode_images(model, processor, [image])
     query_vector = center(image_vectors[0], image_mean)
     return top_matches(query_vector, gallery, k)
@@ -92,7 +93,8 @@ if __name__ == "__main__":
     # a path to an existing file means image search, anything else is a text
     if os.path.isfile(query):
         print(f"Images similar to {query}:")
-        indices, scores = search_by_image(query, model, processor, gallery, image_mean)
+        image = Image.open(query).convert("RGB")
+        indices, scores = search_by_image(image, model, processor, gallery, image_mean)
     else:
         print(f"Images matching '{query}':")
         indices, scores = search_by_text(query, model, processor, gallery, text_mean)
